@@ -36,10 +36,6 @@ export const I18N = {
 
     'projects.my': 'Meus', 'projects.title': 'Projetos',
     'projects.open': 'Código aberto',
-    'p1.cat': 'Aplicação Web · Documentação de Processos',
-    'p1.desc': 'Sistema de documentação e gestão de processos empresariais construído com React, TypeScript, Vite, Tailwind CSS, shadcn/ui, React Markdown e gráficos com Recharts.',
-    'p2.cat': 'Utilitário Web · Front-end',
-    'p2.desc': 'Aplicação web leve e responsiva para validação instantânea de CPF no navegador, com interface limpa estilizada em Tailwind CSS e lógica pura em JavaScript.',
     'pulso.cat': 'Monitoramento · n8n + Laravel + React',
     'pulso.desc': 'Painel que recebe as execuções dos workflows n8n por webhook, calcula taxa de sucesso e tempo de resposta (média e p95) e abre alertas quando uma automação falha. API em Laravel com PostgreSQL, painel em React + TypeScript e tudo sobe com Docker Compose.',
 
@@ -89,10 +85,6 @@ export const I18N = {
 
     'projects.my': 'My', 'projects.title': 'Projects',
     'projects.open': 'Open source',
-    'p1.cat': 'Web App · Process Documentation',
-    'p1.desc': 'Business process documentation and management app built with React, TypeScript, Vite, Tailwind CSS, shadcn/ui, React Markdown and Recharts.',
-    'p2.cat': 'Web Utility · Front-end',
-    'p2.desc': 'Lightweight, responsive web utility for instant Brazilian CPF validation in the browser, styled with Tailwind CSS and vanilla JavaScript.',
     'pulso.cat': 'Monitoring · n8n + Laravel + React',
     'pulso.desc': 'Dashboard that receives n8n workflow executions through webhooks, computes success rate and response time (average and p95) and raises alerts when an automation fails. Laravel API on PostgreSQL, React + TypeScript front end, all started with Docker Compose.',
 
@@ -142,10 +134,6 @@ export const I18N = {
 
     'projects.my': 'Mis', 'projects.title': 'Proyectos',
     'projects.open': 'Código abierto',
-    'p1.cat': 'Aplicación Web · Documentación de Procesos',
-    'p1.desc': 'Sistema de documentación y gestión de procesos empresariales construido con React, TypeScript, Vite, Tailwind CSS, shadcn/ui, React Markdown y gráficos con Recharts.',
-    'p2.cat': 'Utilidad Web · Front-end',
-    'p2.desc': 'Aplicación web ligera y responsiva para validación instantánea de CPF en el navegador, con interfaz limpia en Tailwind CSS y JavaScript puro.',
     'pulso.cat': 'Monitoreo · n8n + Laravel + React',
     'pulso.desc': 'Panel que recibe las ejecuciones de los workflows de n8n por webhook, calcula la tasa de éxito y el tiempo de respuesta (media y p95) y abre alertas cuando una automatización falla. API en Laravel con PostgreSQL, panel en React + TypeScript y todo se levanta con Docker Compose.',
 
