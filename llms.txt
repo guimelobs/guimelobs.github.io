@@ -1,0 +1,28 @@
+# Guilherme Brasil
+
+> Automation Developer na HubSoft Brasil e estudante de Análise e Desenvolvimento de Sistemas na UniCesumar (2023–2026). Constrói automações com n8n, aplicações full-stack em PHP/Laravel e React, consultas SQL e cuida de ambientes Linux e VPS. Mora em Santo Antônio do Monte, MG, Brasil.
+
+Site pessoal e portfólio: https://guimelobs.github.io/ (disponível em português, inglês e espanhol).
+
+## Experiência
+
+- **Automation Developer — HubSoft Brasil (2025–atual):** automações corporativas e integrações com n8n, PHP/Laravel, SQL e Git; ferramentas internas sob medida; sustentação de ambientes Linux e VPS.
+- **Technical Support — HubSoft Brasil (2025):** suporte técnico especializado, investigação de incidentes; promovido ao time de desenvolvimento e automação em poucos meses.
+- **Software Technical Support — Notazz (2024–2025):** suporte na plataforma de automação fiscal e emissão de notas, com diagnóstico de integrações.
+- **IT Assistant — Prefeitura de Santo Antônio do Monte (2022–2024):** infraestrutura de TI, manutenção de computadores e redes, suporte aos setores públicos.
+
+## Projetos
+
+- [Pulso](https://github.com/guimelobs/pulso-n8n-monitor): painel que recebe as execuções dos workflows n8n por webhook, calcula taxa de sucesso e tempo de resposta (média e p95) e abre alertas quando uma automação falha. API em Laravel com PostgreSQL, painel em React + TypeScript, tudo com Docker Compose.
+
+## Tecnologias
+
+- Back-end e automação: PHP, Laravel, n8n, SQL, MySQL, PostgreSQL
+- Front-end: React, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Vite
+- Infra: Linux, VPS, Docker, Bash
+- Ferramentas: Git, GitHub, VS Code, Postman, Node.js
+
+## Contato
+
+- [LinkedIn](https://www.linkedin.com/in/guilherme-brasil-dev/)
+- [GitHub](https://github.com/guimelobs)
