@@ -56,13 +56,18 @@ const TECH = {
   sql: ['SQL', svg('<g fill="none" stroke="#ff5c77" stroke-width="2.4"><ellipse cx="16" cy="7" rx="10" ry="4"/><path d="M6 7v18c0 2.2 4.5 4 10 4s10-1.8 10-4V7M6 16c0 2.2 4.5 4 10 4s10-1.8 10-4"/></g>')],
 };
 
+// Ajuste de tom no cinza do tema escuro (ver .ticon[data-tone] no CSS):
+// "invert" para ícones pretos, que somem no fundo escuro; "boost" para os muito escuros.
+const ICON_TONE = { github: 'invert', bash: 'invert', nextjs: 'invert', mysql: 'boost' };
+
 function renderTech(list, withBubble) {
   list.innerHTML = '';
   list.dataset.tech.split(/\s+/).filter(Boolean).forEach((key, i) => {
     const [label, src] = TECH[key] ?? [key, ''];
     const li = document.createElement('li');
     li.style.setProperty('--i', i);
-    const img = `<img class="ticon" src="${src}" alt="" loading="lazy" />`;
+    const tone = ICON_TONE[key] ? ` data-tone="${ICON_TONE[key]}"` : '';
+    const img = `<img class="ticon" src="${src}" alt=""${tone} loading="lazy" />`;
     li.innerHTML = `${withBubble ? `<span class="tech-bubble">${img}</span>` : img}<span>${label}</span>`;
     list.append(li);
   });
@@ -179,7 +184,8 @@ function runScroll() {
   const tr = timeline.getBoundingClientRect();
   const jobRects = jobs.map((j) => j.getBoundingClientRect());
   const pr = projects.getBoundingClientRect();
-  const navTops = navTargets.map((sec) => (sec ? sec.getBoundingClientRect().top : Infinity));
+  const navRects = navTargets.map((sec) => (sec ? sec.getBoundingClientRect() : null));
+  const atBottom = scrollY + vh >= document.documentElement.scrollHeight - 4;
 
   // 2. CÁLCULOS PUROS
   const scrolled = scrollY > 40;
@@ -202,10 +208,15 @@ function runScroll() {
   const projP = pp.toFixed(3);
   const countStr = String(Math.min(pcards.length, Math.floor(pp * (pcards.length - 1) + 0.5) + 1)).padStart(2, '0');
 
+  // Só acende o link enquanto o meio da tela está dentro da seção dele
+  // (Carreira, Redes e Tecnologias não têm link, então nada fica aceso ali).
+  // No fim da página acende "Contato", que nunca chega ao meio da tela.
   let current = -1;
-  for (let i = 0; i < navTops.length; i++) {
-    if (navTops[i] < vh * 0.5) current = i;
+  for (let i = 0; i < navRects.length; i++) {
+    const r = navRects[i];
+    if (r && r.top < vh * 0.5 && r.bottom > vh * 0.5) current = i;
   }
+  if (atBottom) current = navRects.length - 1;
 
   // 3. TODAS AS ESCRITAS DE DOM JUNTAS (somente quando o valor mudou)
   if (scrolled !== lastScrolled) {

@@ -1,11 +1,16 @@
 /* =========================================================
    Seções abaixo do hero
    ========================================================= */
-.topbar { transition: background-color 0.3s, backdrop-filter 0.3s; }
+.topbar {
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.3s, backdrop-filter 0.3s, border-color 0.3s;
+}
+/* Fundo mais opaco + linha fina: o conteúdo não "vaza" por trás do menu ao rolar */
 .scrolled .topbar {
-  background: color-mix(in srgb, var(--bg) 72%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--pill-border) 55%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
 }
 
 .script-label {
@@ -31,23 +36,22 @@
 .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(.2,.7,.2,1); }
 .reveal.in { opacity: 1; transform: none; }
 
-/* ---------- Sobre (avatar fixo à esquerda, texto à direita) ---------- */
+/* ---------- Sobre (texto centralizado, palavras acendem com a rolagem) ---------- */
 .about { height: 230vh; position: relative; }
 .about-sticky {
   position: sticky;
   top: 0;
   height: 100vh;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
+  place-items: center;
   padding: 0 clamp(16px, 6vw, 7rem);
 }
-.about-copy { grid-column: 2; max-width: 640px; }
+.about-copy { max-width: 900px; }
 .about-copy .script-label { margin-bottom: 1rem; opacity: var(--about-in, 0); transform: translateY(calc((1 - var(--about-in, 0)) * 20px)); }
 .about-text {
   font-weight: 500;
-  font-size: clamp(1.15rem, 1.75vw, 1.7rem);
-  line-height: 1.45;
+  font-size: clamp(1.3rem, 2.5vw, 2.4rem);
+  line-height: 1.4;
   letter-spacing: -0.01em;
 }
 .word { opacity: 0.12; transition: opacity 0.35s ease; }
@@ -105,31 +109,13 @@
   filter: blur(22px);
   pointer-events: none;
 }
-.ws-avatar-wrap {
-  position: relative;
-  z-index: 1;
-  width: 78%;
-  display: flex;
-  justify-content: center;
-  transform: translate3d(calc(var(--mx) * -6px), calc(var(--my) * -4px), 0);
-  transition: transform 0.25s cubic-bezier(.2,.7,.2,1);
-}
-.ws-avatar {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 490px;
-  object-fit: contain;
-  filter: drop-shadow(0 22px 42px rgba(18, 4, 8, 0.6));
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 98%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 98%);
-}
+/* Sem o avatar, o monitor vira a peça central da cena */
 .ws-monitor {
   position: absolute;
-  right: 2%;
-  bottom: 8%;
+  left: 50%;
+  top: 50%;
   z-index: 2;
-  width: min(64%, 275px);
+  width: min(90%, 400px);
   border-radius: 14px;
   border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--pill-border));
   background: rgba(24, 9, 14, 0.9);
@@ -137,7 +123,7 @@
   -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.78), 0 0 36px -10px color-mix(in srgb, var(--accent) 45%, transparent);
   overflow: hidden;
-  transform: translate3d(calc(var(--mx) * 14px), calc(var(--my) * 10px), 35px) rotateY(-10deg) rotateX(4deg);
+  transform: translate(-50%, -50%) translate3d(calc(var(--mx) * 14px), calc(var(--my) * 10px), 35px) rotateY(-8deg) rotateX(4deg);
   transition: transform 0.25s cubic-bezier(.2,.7,.2,1);
 }
 .ws-bar {
@@ -159,15 +145,15 @@
   color: #b8949c;
 }
 .ws-code {
-  height: 118px;
+  height: 170px;
   overflow: hidden;
-  padding: 10px 14px;
+  padding: 12px 16px;
   font-family: "Space Mono", monospace;
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   line-height: 1.55;
   color: #ffe4e8;
 }
-.ws-code-track { animation: ws-scroll 11s linear infinite; }
+.ws-code-track { animation: ws-scroll 12s linear infinite; }
 .ws-code p { white-space: nowrap; }
 .ws-code .in1 { padding-left: 14px; }
 .ws-code .sp { height: 8px; }
@@ -178,7 +164,7 @@
 .ws-code .cn { color: #fda4af; }
 @keyframes ws-scroll {
   0% { transform: translateY(0); }
-  100% { transform: translateY(-64%); }
+  100% { transform: translateY(-50%); }
 }
 .ws-chip {
   position: absolute;
@@ -198,8 +184,8 @@
   transition: transform 0.25s cubic-bezier(.2,.7,.2,1);
 }
 .ws-chip-1 {
-  left: 2%;
-  top: 24%;
+  left: 0;
+  top: 18%;
   transform: translate3d(calc(var(--mx) * 18px), calc(var(--my) * 12px), 45px);
 }
 .ws-chip-1 span {
@@ -214,8 +200,8 @@
   font-size: 0.62rem;
 }
 .ws-chip-2 {
-  left: 6%;
-  bottom: 18%;
+  right: 0;
+  bottom: 16%;
   transform: translate3d(calc(var(--mx) * 12px), calc(var(--my) * 8px), 30px);
 }
 .ws-dot {
@@ -481,8 +467,12 @@
   transition: transform 0.3s cubic-bezier(.2,.7,.2,1), background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 .tech-grid .ticon { width: 28px; height: 28px; }
-.ticon { filter: grayscale(1) brightness(1.7) contrast(0.9); opacity: 0.8; transition: filter 0.3s, opacity 0.3s; }
-:root[data-theme="light"] .ticon { filter: grayscale(1) brightness(0.4); }
+.ticon { filter: grayscale(1) brightness(1.7) contrast(0.9); opacity: 0.85; transition: filter 0.3s, opacity 0.3s; }
+/* Ícones pretos (GitHub, Bash…) ficariam invisíveis no escuro: inverte só eles; os muito escuros ganham brilho */
+.ticon[data-tone="invert"] { filter: grayscale(1) invert(1) brightness(0.92); }
+.ticon[data-tone="boost"] { filter: grayscale(1) brightness(2.8) contrast(0.9); }
+:root[data-theme="light"] .ticon,
+:root[data-theme="light"] .ticon[data-tone] { filter: grayscale(1) brightness(0.4); }
 .tech-grid li:hover { color: var(--text); transition-delay: 0s; }
 .tech-grid li:hover .tech-bubble {
   transform: translateY(-6px) scale(1.08);
@@ -570,7 +560,8 @@ a.contact-value:hover { color: var(--accent); }
 .timeline.edu { border-top: 1px dashed var(--pill-border); }
 
 /* ---------- Redes: LinkedIn & GitHub (vitrine 2.5D guiada pela rolagem) ---------- */
-.duel { position: relative; height: 185vh; }
+/* A entrada acontece enquanto a seção sobe (js/main.js); só um respiro curto fixado */
+.duel { position: relative; height: 130vh; }
 .duel-sticky {
   position: sticky;
   top: 0;
@@ -696,13 +687,16 @@ a.contact-value:hover { color: var(--accent); }
   background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--accent) 30%, var(--pill-bg)), var(--bg-deep));
   box-shadow: 0 0 36px -8px color-mix(in srgb, var(--accent) 60%, transparent);
 }
-.duel-medal img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 10%;
-  transform: scale(1.18);
-  display: block;
+.duel-medal {
+  display: grid;
+  place-items: center;
+}
+.duel-medal span {
+  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  letter-spacing: -0.04em;
+  color: var(--text);
 }
 
 .ds-name { font-family: "Space Mono", monospace; font-size: 0.75rem; letter-spacing: 0.24em; text-transform: uppercase; }
@@ -717,6 +711,9 @@ a.contact-value:hover { color: var(--accent); }
 }
 .ds-metric { font-family: "Space Mono", monospace; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-top: 0.35rem; }
 .duel-card[data-side="li"] .ds-num { color: #6fb0ff; }
+/* No tema claro o azul claro some no fundo rosa: usa o azul do LinkedIn */
+:root[data-theme="light"] .duel-head .li,
+:root[data-theme="light"] .duel-card[data-side="li"] .ds-num { color: #0a66c2; }
 .duel-card[data-side="gh"] .ds-num { color: var(--text); }
 
 /* Nota sobre os perfis */
@@ -770,8 +767,6 @@ a.contact-value:hover { color: var(--accent); }
 }
 
 @media (max-width: 860px) {
-  .about-sticky { grid-template-columns: 1fr; align-items: end; padding-bottom: 8vh; }
-  .about-copy { grid-column: 1; background: color-mix(in srgb, var(--bg) 80%, transparent); padding: 1rem; border-radius: 12px; }
   .services { grid-template-columns: 1fr; padding-top: 6rem; }
   .desk-stage { height: 55vh; }
   .timeline-line { left: 8px; }
@@ -885,4 +880,5 @@ details.credit p { margin-top: 0.5rem; line-height: 1.6; }
 
 /* Quando todos os cards cabem na tela, ficam centralizados (sem carrossel) */
 .projects-track.fits { align-self: center; }
-.projects.fits .projects-progress { visibility: hidden; }
+/* display:none (e não visibility) para o contador não ocupar espaço e quebrar o título no mobile */
+.projects.fits .projects-progress { display: none; }

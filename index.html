@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,800;1,300;1,500&family=Kalam:wght@400&family=Outfit:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="assets/avatar.webp" type="image/webp" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/sections.css" />
 </head>
@@ -34,26 +33,15 @@
     </button>
   </header>
 
-  <!-- Avatar fixo (Hero → Sobre): acompanha o mouse em 2.5D suave, aproxima e desliza para a esquerda no "Sobre" -->
-  <div id="avatar-stage" aria-hidden="true">
-    <div class="avatar-rig">
-      <div class="avatar-aura"></div>
-      <picture>
-        <source srcset="assets/avatar.webp" type="image/webp" />
-        <img class="avatar-img" src="assets/avatar.png" alt="Avatar de Guilherme Brasil" width="836" height="1100" decoding="async" fetchpriority="high" />
-      </picture>
-    </div>
-  </div>
-
   <main>
     <section class="hero" id="inicio">
       <div class="hero-left">
         <p class="greet" data-i18n="hero.greet">Olá! Eu sou</p>
-        <h1 class="name"><span class="name-first">Guilherme</span><span class="name-last">Brasil</span></h1>
+        <h1 class="name"><span class="name-first">Guilherme</span> <span class="name-last">Brasil</span></h1>
       </div>
       <div class="hero-right">
+        <h2 class="role"><span>AUTOMATION</span> <span>DEVELOPER</span></h2>
         <p class="stack">n8n · php/laravel · react · linux</p>
-        <h2 class="role"><span>AUTOMATION</span><span>DEVELOPER</span></h2>
       </div>
       <span class="scroll-hint" aria-hidden="true"></span>
     </section>
@@ -68,7 +56,7 @@
       </div>
     </section>
 
-    <!-- O QUE EU FAÇO: avatar + workstation interativa em camadas 2.5D + cards com borda tracejada -->
+    <!-- O QUE EU FAÇO: workstation interativa em camadas 2.5D + cards com borda tracejada -->
     <section class="services" id="servicos">
       <h2 class="mix-title reveal">
         <span class="b" data-i18n="services.t1">O</span> <span class="i" data-i18n="services.t2">que</span><br />
@@ -77,16 +65,11 @@
       <div class="desk-stage" id="desk-stage">
         <div class="ws-scene">
           <div class="ws-floor-glow"></div>
-          <div class="ws-avatar-wrap">
-            <picture>
-              <source srcset="assets/avatar.webp" type="image/webp" />
-              <img class="ws-avatar" src="assets/avatar.png" alt="Guilherme Brasil trabalhando" width="836" height="1100" loading="lazy" decoding="async" />
-            </picture>
-          </div>
           <div class="ws-monitor" aria-hidden="true">
             <div class="ws-bar"><i></i><i></i><i></i><span>workflow.ts</span></div>
             <div class="ws-code">
               <div class="ws-code-track">
+                <!-- o mesmo bloco duas vezes: a animação sobe exatamente 50% e o loop fica contínuo -->
                 <p><span class="ck">const</span> <span class="cf">stack</span> = &#123;</p>
                 <p class="in1">auto: <span class="cs">'n8n'</span>, back: <span class="cs">'Laravel'</span>,</p>
                 <p class="in1">front: <span class="cs">'React'</span>, infra: <span class="cs">'Linux'</span>,</p>
@@ -100,6 +83,11 @@
                 <p class="in1">auto: <span class="cs">'n8n'</span>, back: <span class="cs">'Laravel'</span>,</p>
                 <p class="in1">front: <span class="cs">'React'</span>, infra: <span class="cs">'Linux'</span>,</p>
                 <p>&#125;;</p>
+                <p class="sp"></p>
+                <p><span class="ck">export async function</span> <span class="cf">automate</span>() &#123;</p>
+                <p class="in1"><span class="ck">await</span> <span class="cf">deployVPS</span>(&#123; uptime: <span class="cn">99.9</span> &#125;);</p>
+                <p>&#125;</p>
+                <p class="sp"></p>
               </div>
             </div>
           </div>
@@ -261,12 +249,7 @@
 
           <div class="duel-center" aria-hidden="true">
             <span class="duel-beam left"></span>
-            <div class="duel-medal">
-              <picture>
-                <source srcset="assets/avatar.webp" type="image/webp" />
-                <img src="assets/avatar.png" alt="" width="200" height="260" loading="lazy" decoding="async" />
-              </picture>
-            </div>
+            <div class="duel-medal"><span>GB</span></div>
             <span class="duel-beam right"></span>
           </div>
 
