@@ -1,0 +1,299 @@
+:root {
+  --bg: #14080c;
+  --bg-deep: #0b0406;
+  --text: #fff2f4;
+  --muted: #b8949c;
+  --accent: #ff3b5c;
+  --pill-bg: #261017;
+  --pill-border: #4a1e2b;
+  --glow: rgba(255, 59, 92, 0.22);
+}
+
+:root[data-theme="light"] {
+  --bg: #fff5f6;
+  --bg-deep: #fde8eb;
+  --text: #220a10;
+  --muted: #78505a;
+  --accent: #d91e3e;
+  --pill-bg: #fadce1;
+  --pill-border: #efb6c0;
+  --glow: rgba(217, 30, 62, 0.16);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Outfit", system-ui, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+/* Fundo fixo em camada própria (evita repintar a página inteira a cada scroll como background-attachment: fixed) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(1200px 700px at 85% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+/* ---------- Topo ---------- */
+.topbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 1.1rem 2.2rem;
+}
+
+.logo { font-weight: 600; font-size: 1.5rem; letter-spacing: -0.02em; margin-right: auto; }
+
+.mail {
+  font-family: "Space Mono", monospace;
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  margin-right: auto;
+  transition: color 0.2s;
+}
+.mail:hover { color: var(--text); }
+
+.nav { display: flex; gap: 2.6rem; }
+.nav a {
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  position: relative;
+}
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -6px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.nav a:hover::after,
+.nav a.active::after { transform: scaleX(1); }
+.nav a.active { color: var(--accent); }
+
+.lang {
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-border);
+  margin-left: -1rem;
+}
+.lang button {
+  font-family: "Space Mono", monospace;
+  font-size: 0.72rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  color: var(--muted);
+  transition: background-color 0.25s, color 0.25s;
+}
+.lang button.active { background: var(--text); color: var(--bg); }
+
+.theme-toggle {
+  width: 38px; height: 38px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--pill-border);
+  background: var(--pill-bg);
+}
+.theme-toggle .sun { display: none; }
+:root[data-theme="light"] .theme-toggle .sun { display: block; }
+:root[data-theme="light"] .theme-toggle .moon { display: none; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: radial-gradient(ellipse 48% 65% at 50% 80%, var(--glow), transparent 72%);
+}
+
+/* Avatar 2.5D fixo: o JS controla opacidade, zoom, posição e inclinação 3D suave */
+#avatar-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: end center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  overflow: hidden;
+}
+.ready #avatar-stage { opacity: var(--avatar-opacity, 1); }
+.hero-live #avatar-stage,
+.scrolled #avatar-stage { transition: none; }
+
+.avatar-rig {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  will-change: transform;
+  transform-origin: 50% 62%;
+}
+.avatar-aura {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  width: min(62vh, 520px);
+  height: min(62vh, 520px);
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 28%, transparent) 0%, transparent 70%);
+  filter: blur(28px);
+  z-index: 0;
+}
+.avatar-img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: min(86vh, 800px);
+  width: auto;
+  max-width: 92vw;
+  object-fit: contain;
+  user-select: none;
+  filter: drop-shadow(0 24px 48px rgba(18, 4, 8, 0.6));
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+}
+main { position: relative; z-index: 1; }
+
+.hero-left,
+.hero-right {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s ease 0.4s, transform 1s cubic-bezier(.2,.7,.2,1) 0.4s;
+}
+/* Ao rolar, o texto do hero some via opacidade pura (compositor GPU, sem filter) */
+.ready .hero-left,
+.ready .hero-right { opacity: calc(1 - var(--hero-out, 0)); }
+.hero-live .hero-left,
+.hero-live .hero-right,
+.scrolled .hero-left,
+.scrolled .hero-right { transition: none; }
+.scroll-hint {
+  position: absolute;
+  left: 50%; bottom: 2rem;
+  width: 22px; height: 36px;
+  margin-left: -11px;
+  border: 2px solid var(--muted);
+  border-radius: 12px;
+  opacity: calc(0.7 - var(--hero-out, 0));
+}
+.scroll-hint::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 7px;
+  width: 4px; height: 7px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: hint 1.6s ease-in-out infinite;
+}
+@keyframes hint { 50% { transform: translateY(9px); opacity: 0.3; } }
+/* Blocos ancorados no centro da tela, um de cada lado da cabeça do avatar.
+   A cabeça tem largura proporcional à altura da tela (≈ 50vh), por isso o vão usa vh. */
+.hero-left { right: calc(50% + 25vh); transform: translate(-30px, -62%); text-align: left; }
+.hero-right { left: calc(50% + 25vh); transform: translate(30px, -58%); text-align: left; }
+.ready .hero-left { transform: translate(0, -62%); }
+.ready .hero-right { transform: translate(0, -58%); }
+
+/* Frases manuscritas (saudação e subtítulo técnico) */
+.greet,
+.stack {
+  font-family: "Kalam", cursive;
+  font-style: italic;
+  color: var(--accent);
+  line-height: 1.1;
+  margin-bottom: 0.55rem;
+}
+.greet { font-size: clamp(1.4rem, 2.5vw, 2.6rem); }
+.stack { font-size: clamp(1.1rem, 1.9vw, 2.2rem); white-space: nowrap; }
+
+/* Nome: mesmo estilo do cargo (primeiro nome maior, sobrenome logo abaixo, ambos em negrito) */
+.name {
+  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+.name span { display: block; }
+.name-first { font-size: clamp(2.6rem, 4.7vw, 4.8rem); }
+.name-last { font-size: clamp(2.2rem, 3.85vw, 3.95rem); }
+
+/* Cargo: SOFTWARE maior que ENGINEER, ambos em negrito */
+.role {
+  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.role span { display: block; }
+.role span:first-child { font-size: clamp(2.6rem, 4.7vw, 4.8rem); }
+.role span:last-child { font-size: clamp(2.2rem, 3.85vw, 3.95rem); }
+
+/* ---------- Redes ---------- */
+.socials {
+  position: fixed;
+  left: 2.6rem;
+  bottom: 2.4rem;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+}
+.socials a { display: block; transition: color 0.2s, transform 0.2s; }
+.socials a:hover { color: var(--accent); transform: translateY(-2px); }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1180px) {
+  .mail { display: none; }
+  .nav { gap: 1.6rem; }
+  .logo { margin-right: auto; }
+}
+
+@media (max-width: 860px) {
+  .topbar { padding: 1rem 16px; gap: 0.8rem; }
+  .nav { display: none; }
+  .lang { margin-left: 0; }
+
+  .hero-left, .hero-right { left: 16px; right: 16px; text-align: center; }
+  .hero-left { top: 12%; transform: translateY(-20px); }
+  .hero-right { top: auto; bottom: 5%; transform: translateY(20px); }
+  .ready .hero-left, .ready .hero-right { transform: none; }
+  .avatar-img { height: min(62vh, 520px); margin-bottom: 12vh; }
+
+  .socials { left: auto; right: 16px; bottom: auto; top: 42%; gap: 1.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-left, .hero-right, #avatar-stage { transition: none; }
+}
